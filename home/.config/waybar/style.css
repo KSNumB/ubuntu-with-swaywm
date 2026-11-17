@@ -1,0 +1,89 @@
+/* Cyberpunk / neon-violet dock */
+@define-color bg      rgba(13, 10, 20, 0.88);
+@define-color violet  #b026ff;
+@define-color violetl #d68cff;
+@define-color muted   #3a2152;
+@define-color hot     #ff2a6d;
+
+* {
+    font-family: "Ubuntu", "FontAwesome", sans-serif;
+    font-size: 17px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg;
+    border-top: 2px solid @violet;
+    box-shadow: 0 0 10px rgba(176, 38, 255, 0.55);
+}
+
+/* Full-width bar: modules stay centered */
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 4px 10px;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @violet;
+    border-radius: 8px;
+}
+tooltip label { color: @violetl; font-size: 13px; }
+
+/* Open apps */
+#taskbar button {
+    padding: 4px 6px;
+    margin: 0 2px;
+    border-radius: 12px;
+    background: transparent;
+    border-bottom: 3px solid transparent;
+}
+#taskbar button:hover {
+    background: rgba(176, 38, 255, 0.18);
+}
+#taskbar button.active {
+    background: rgba(176, 38, 255, 0.28);
+    border-bottom: 3px solid @violetl;
+}
+#taskbar button.urgent {
+    border-bottom: 3px solid @hot;
+}
+
+/* System buttons */
+#custom-launcher,
+#pulseaudio,
+#network,
+#custom-settings,
+#custom-power {
+    color: @violetl;
+    padding: 0 11px;
+    border-radius: 12px;
+}
+#custom-launcher:hover,
+#pulseaudio:hover,
+#network:hover,
+#custom-settings:hover,
+#custom-power:hover {
+    background: rgba(176, 38, 255, 0.18);
+}
+
+#custom-launcher {
+    font-size: 20px;
+    margin-right: 4px;
+}
+
+/* thin divider between apps and system area, like the macOS dock */
+#pulseaudio {
+    border-left: 1px solid @muted;
+    border-radius: 0 12px 12px 0;
+    margin-left: 6px;
+}
+#pulseaudio.muted,
+#network.disconnected { color: @hot; }
+
+#custom-power { color: @hot; }

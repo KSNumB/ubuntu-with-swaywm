@@ -1,0 +1,219 @@
+# ~/.config/sway/config
+# Sway configuration with Ubuntu/GNOME-like keyboard shortcuts.
+# Reload after editing: Super+Shift+C
+# Previous version: ~/.config/sway/config.bak-2026-11-16
+
+### Variables
+set $mod Mod4
+set $term gnome-terminal
+set $menu fuzzel
+set $lock swaylock -f -c 0d0a14
+set $shot ~/.config/sway/screenshot.sh
+
+### Keyboard: Swiss German for all keyboards, num lock on
+input type:keyboard {
+    xkb_layout ch
+    xkb_numlock enabled
+}
+
+### Output
+output * bg /usr/share/backgrounds/sway/night-city-cp2077.jpg fill
+
+### Idle: suspend after 1 h, no automatic screen lock
+exec swayidle -w \
+    timeout 3600 'systemctl suspend'
+
+### Notifications
+exec mako
+
+#############################################################################
+### User specific config - G2063
+#############################################################################
+
+# Opacity: "plain" apps (editors, files, settings, terminals) are slightly
+# transparent so the wallpaper shows through. Everything else (Firefox,
+# VS Code, image/video viewers, ...) stays fully opaque.
+# Find an app's id with:  swaymsg -t get_tree | grep -E '"app_id"|"class"'
+for_window [app_id="org.gnome.Nautilus"]     opacity 0.8
+for_window [app_id="org.gnome.TextEditor"]   opacity 0.8
+for_window [app_id="org.gnome.Settings"]     opacity 0.8
+for_window [app_id="gnome-control-center"]   opacity 0.8
+for_window [app_id="nm-connection-editor"]   opacity 0.8
+for_window [app_id="gnome-terminal-server"]  opacity 0.8
+for_window [app_id="foot"]                   opacity 0.8
+
+### Theme: dark, Cyberpunk-style neon violet
+# Dark mode for GTK apps (persisted in dconf, re-applied on every reload)
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-purple-dark'
+exec_always gsettings set org.gnome.desktop.interface icon-theme 'Yaru'
+
+set $violet   #b026ff
+set $violetl  #d68cff
+set $hot      #ff2a6d
+set $bg       #0d0a14
+set $bg2      #1a0f2e
+set $muted    #3a2152
+set $text     #f2e6ff
+set $textdim  #7d6a91
+
+font pango:Ubuntu 10
+#  class                  border   bg      text      indicator child_border
+client.focused            $violet  $bg2    $text     $hot      $violet
+client.focused_inactive   $muted   $bg     $violetl  $muted    $muted
+client.unfocused          $muted   $bg     $textdim  $muted    #24182f
+client.urgent             $hot     $hot    #ffffff   $hot      $hot
+client.placeholder        $bg      $bg     $text     $bg       $bg
+client.background         $bg
+
+#############################################################################
+### Ubuntu/GNOME-style shortcuts
+#############################################################################
+
+# Applications
+bindsym Ctrl+Alt+t exec $term
+bindsym $mod+Return exec $term
+bindsym $mod+e exec nautilus --new-window
+# App launcher: tap Super, or Super+A, or Alt+F2
+bindsym --release Super_L exec $menu
+bindsym $mod+a exec $menu
+bindsym Alt+F2 exec $menu
+# (Terminal tabs are handled by gnome-terminal itself:
+#  Ctrl+Shift+T new tab, Ctrl+Shift+W close tab,
+#  Ctrl+PageUp/PageDown switch tab, Ctrl+Shift+N new window)
+
+# Windows
+bindsym Alt+F4 kill
+bindsym Alt+Tab focus next
+bindsym Alt+Shift+Tab focus prev
+bindsym $mod+Up fullscreen toggle
+bindsym Alt+F10 fullscreen toggle
+bindsym $mod+Down fullscreen disable
+bindsym $mod+Left move left
+bindsym $mod+Right move right
+bindsym $mod+h move scratchpad
+bindsym Alt+F8 mode "resize"
+# Move window to another monitor
+bindsym $mod+Shift+Left move container to output left
+bindsym $mod+Shift+Right move container to output right
+bindsym $mod+Shift+Up move container to output up
+bindsym $mod+Shift+Down move container to output down
+
+# Session
+bindsym $mod+l exec $lock
+bindsym Ctrl+Alt+Delete exec swaynag -t warning -m 'Abmelden? Die Sway-Sitzung wird beendet.' -B 'Abmelden' 'swaymsg exit'
+
+# Workspaces (Super+PageUp/PageDown and Ctrl+Alt+Left/Right like GNOME)
+bindsym $mod+Page_Up workspace prev_on_output
+bindsym $mod+Page_Down workspace next_on_output
+bindsym Ctrl+Alt+Left workspace prev_on_output
+bindsym Ctrl+Alt+Right workspace next_on_output
+bindsym $mod+Shift+Page_Up move container to workspace prev_on_output, workspace prev_on_output
+bindsym $mod+Shift+Page_Down move container to workspace next_on_output, workspace next_on_output
+bindsym Ctrl+Alt+Shift+Left move container to workspace prev_on_output, workspace prev_on_output
+bindsym Ctrl+Alt+Shift+Right move container to workspace next_on_output, workspace next_on_output
+
+# Screenshots (saved to ~/Bilder/Bildschirmfotos and copied to the clipboard)
+bindsym Print exec $shot area
+bindsym Shift+Print exec $shot screen
+bindsym Alt+Print exec $shot window
+
+# Media and hardware keys
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+#############################################################################
+### Sway-specific (tiling) shortcuts
+#############################################################################
+
+floating_modifier $mod normal
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Sway beenden?' -B 'Beenden' 'swaymsg exit'
+bindsym $mod+Shift+q kill
+
+# Focus between tiled windows: Super+Ctrl+arrows
+bindsym $mod+Ctrl+Left focus left
+bindsym $mod+Ctrl+Right focus right
+bindsym $mod+Ctrl+Up focus up
+bindsym $mod+Ctrl+Down focus down
+
+# Workspaces 1-10 (bound by key position so Swiss layout works with Shift)
+bindsym --to-code {
+    $mod+1 workspace number 1
+    $mod+2 workspace number 2
+    $mod+3 workspace number 3
+    $mod+4 workspace number 4
+    $mod+5 workspace number 5
+    $mod+6 workspace number 6
+    $mod+7 workspace number 7
+    $mod+8 workspace number 8
+    $mod+9 workspace number 9
+    $mod+0 workspace number 10
+    $mod+Shift+1 move container to workspace number 1
+    $mod+Shift+2 move container to workspace number 2
+    $mod+Shift+3 move container to workspace number 3
+    $mod+Shift+4 move container to workspace number 4
+    $mod+Shift+5 move container to workspace number 5
+    $mod+Shift+6 move container to workspace number 6
+    $mod+Shift+7 move container to workspace number 7
+    $mod+Shift+8 move container to workspace number 8
+    $mod+Shift+9 move container to workspace number 9
+    $mod+Shift+0 move container to workspace number 10
+}
+
+# Layout
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+p focus parent
+
+# Scratchpad ("minimized" windows): show again with Super+Shift+H
+bindsym $mod+Shift+h scratchpad show
+
+# Resize mode (Super+R or Alt+F8), arrows to resize, Enter/Esc to leave
+mode "resize" {
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+### Top bar: workspaces + clock
+bar {
+    position top
+    font pango:Ubuntu 10
+    status_command while date +'%a %d.%m.%Y  %H:%M'; do sleep 30; done
+    colors {
+        background $bg
+        statusline $violetl
+        separator  $muted
+        #                   border   bg       text
+        focused_workspace   $violet  #2a0f45  #ffffff
+        active_workspace    $muted   $bg2     $violetl
+        inactive_workspace  #0d0a1400 #0d0a1400 $textdim
+        urgent_workspace    $hot     $hot     #ffffff
+        binding_mode        $hot     $hot     #ffffff
+    }
+}
+
+### Bottom dock (Mac-style, see ~/.config/waybar/)
+exec waybar
+
+### Systemd/D-Bus environment (needed for gnome-terminal, portals, etc.)
+include /etc/sway/config.d/*

@@ -1,0 +1,65 @@
+// Bottom bar (full width): launcher left, open apps center, system buttons right.
+// Apply changes: pkill -x waybar; swaymsg exec waybar   (style only: killall -SIGUSR2 waybar)
+{
+    "layer": "top",
+    "position": "bottom",
+    "margin-bottom": 0,
+    "spacing": 2,
+    "modules-left": ["custom/launcher"],
+    "modules-center": ["wlr/taskbar"],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "custom/settings",
+        "custom/power"
+    ],
+
+    "custom/launcher": {
+        "format": "",
+        "tooltip-format": "Apps",
+        "on-click": "fuzzel"
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 30,
+        "all-outputs": false,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "on-click-right": "fullscreen",
+        "app_ids-mapping": {
+            "gnome-terminal-server": "org.gnome.Terminal"
+        }
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "",
+        "format-icons": { "default": ["", "", ""] },
+        "tooltip-format": "Lautstärke {volume}%",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center sound",
+        "scroll-step": 5
+    },
+
+    "network": {
+        "format-ethernet": "",
+        "format-wifi": "",
+        "format-disconnected": "",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "custom/settings": {
+        "format": "",
+        "tooltip-format": "Einstellungen",
+        "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
+    },
+
+    "custom/power": {
+        "format": "",
+        "tooltip-format": "Sperren / Abmelden / Neustart / Ausschalten",
+        "on-click": "~/.config/sway/powermenu.sh"
+    }
+}

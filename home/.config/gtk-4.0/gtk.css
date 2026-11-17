@@ -1,0 +1,21 @@
+/* libadwaita (Nautilus, Text Editor, Settings, ...) - dark with neon violet accents */
+@define-color accent_color      #d68cff;
+@define-color accent_bg_color   #9d1dff;
+@define-color accent_fg_color   #ffffff;
+
+@define-color window_bg_color   #0f0b17;
+@define-color window_fg_color   #e6d6ff;
+@define-color view_bg_color     #120d1c;
+@define-color view_fg_color     #e6d6ff;
+@define-color headerbar_bg_color #170f24;
+@define-color headerbar_fg_color #e6d6ff;
+@define-color headerbar_backdrop_color #0f0b17;
+@define-color sidebar_bg_color  #120c1d;
+@define-color sidebar_fg_color  #e6d6ff;
+@define-color sidebar_backdrop_color #0f0b17;
+@define-color card_bg_color     rgba(176, 38, 255, 0.07);
+@define-color popover_bg_color  #1a1229;
+@define-color dialog_bg_color   #1a1229;
+
+@define-color destructive_bg_color #ff2a6d;
+@define-color destructive_color    #ff6fa0;
