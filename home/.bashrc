@@ -120,3 +120,22 @@ export PATH="$HOME/.fuelup/bin:$PATH"
 
 alias ls='lsd'
 alias top='btop'
+
+# fzf: Ctrl+R fuzzy history search, Ctrl+T insert a file path, Alt+C cd into a folder
+if [ -f /usr/share/doc/fzf/examples/key-bindings.bash ]; then
+    . /usr/share/doc/fzf/examples/key-bindings.bash
+fi
+export FZF_DEFAULT_COMMAND='fdfind --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fdfind --type d --hidden --exclude .git'
+
+# yazi: `y` opens the file manager; quitting with q leaves you in the folder you were in
+y() {
+    local tmp cwd
+    tmp="$(mktemp -t yazi-cwd.XXXXXX)"
+    yazi "$@" --cwd-file="$tmp"
+    if cwd="$(cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+    rm -f -- "$tmp"
+}

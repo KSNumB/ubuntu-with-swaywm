@@ -29,12 +29,16 @@ completeness only.
 | `btop` | System monitor (`top` alias) |
 | `lsd` | Nicer `ls` (`ls` alias) |
 | `lm-sensors` | Temperature sensors |
+| `cliphist` | Clipboard history (Super+V) (2026-11-17) |
+| `fzf`, `fd-find` | Fuzzy finder: Ctrl+R / Ctrl+T / Alt+C in bash. `~/.local/bin/fd` → `/usr/bin/fdfind` symlink (2026-11-17) |
+| `yazi` (snap, classic) | Terminal file manager (Super+Y, `y` in bash) (2026-11-17) |
+| `ffmpegthumbnailer`, `poppler-utils`, `ripgrep`, `7zip`, `imagemagick` | Previews/search/archives in yazi (2026-11-17) |
 
 ## 3. Config files (all in `home/` in this repo)
 
 | File | Change |
 |---|---|
-| `~/.config/sway/config` | New. Swiss keyboard, num lock, wallpaper, idle, theme colors, window opacity, GNOME-style + sway shortcuts, top bar, starts waybar and mako |
+| `~/.config/sway/config` | New. Swiss keyboard, num lock, wallpaper, idle, theme colors, window opacity, GNOME-style + sway shortcuts, top bar, starts waybar, mako and the cliphist watchers |
 | `~/.config/sway/powermenu.sh` | New. Lock / log out / suspend / reboot / shut down via fuzzel |
 | `~/.config/sway/screenshot.sh` | New. Print-key screenshots to `~/Bilder/Bildschirmfotos` + clipboard |
 | `~/.config/waybar/config`, `style.css` | New. Full-width bottom bar: launcher left, open apps center, volume/network/settings/power right |
@@ -44,7 +48,7 @@ completeness only.
 | `~/.config/gtk-4.0/gtk.css` | New. Dark violet colors for libadwaita apps (Files, Settings, Text Editor) |
 | `~/.config/btop/btop.conf` | btop settings (theme `TTY`) |
 | `~/.profile` | Added sway autostart (see section 1) |
-| `~/.bashrc` | Added at the end: `~/.local/bin` and `~/.fuelup/bin` in `PATH`, `alias ls='lsd'`, `alias top='btop'` |
+| `~/.bashrc` | Added at the end: `~/.local/bin` and `~/.fuelup/bin` in `PATH`, `alias ls='lsd'`, `alias top='btop'`, fzf key bindings (+ `FZF_*` using `fdfind`), `y()` function for yazi |
 
 ## 4. Wallpaper and GNOME settings
 

@@ -26,6 +26,11 @@ exec swayidle -w \
 ### Notifications
 exec mako
 
+### Clipboard history (cliphist): remembers copied text and images.
+# Super+V opens the history in fuzzel. Clear it with:  cliphist wipe
+exec wl-paste --type text  --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+
 #############################################################################
 ### User specific config - G2063
 #############################################################################
@@ -41,6 +46,7 @@ for_window [app_id="gnome-control-center"]   opacity 0.8
 for_window [app_id="nm-connection-editor"]   opacity 0.8
 for_window [app_id="gnome-terminal-server"]  opacity 0.8
 for_window [app_id="foot"]                   opacity 0.8
+for_window [app_id="yazi"]                   opacity 0.8
 
 ### Theme: dark, Cyberpunk-style neon violet
 # Dark mode for GTK apps (persisted in dconf, re-applied on every reload)
@@ -74,6 +80,10 @@ client.background         $bg
 bindsym Ctrl+Alt+t exec $term
 bindsym $mod+Return exec $term
 bindsym $mod+e exec nautilus --new-window
+# Terminal file manager (yazi) in foot, which can show image previews
+bindsym $mod+y exec foot --app-id=yazi yazi
+# Clipboard history: pick an entry, it is copied again (then Ctrl+V)
+bindsym $mod+v exec cliphist list | fuzzel --dmenu --prompt '📋  ' | cliphist decode | wl-copy
 # App launcher: tap Super, or Super+A, or Alt+F2
 bindsym --release Super_L exec $menu
 bindsym $mod+a exec $menu
@@ -171,7 +181,7 @@ bindsym --to-code {
 
 # Layout
 bindsym $mod+b splith
-bindsym $mod+v splitv
+bindsym $mod+Shift+v splitv
 bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
 bindsym $mod+t layout toggle split

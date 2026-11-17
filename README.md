@@ -102,7 +102,8 @@ the config.
 2. **Keyboard** – Swiss German layout (`ch`), num lock on.
 3. **Output** – wallpaper.
 4. **Idle** – suspend after 1 h (`swayidle`). No automatic screen lock (removed 2026-11-17; lock only manually with Super+L or the power menu).
-5. **Notifications** – `mako`.
+5. **Notifications** – `mako`. **Clipboard history** – two `wl-paste --watch cliphist store`
+   lines (text and images).
 6. **Window opacity** – `for_window [app_id="..."] opacity 0.8` for "plain" apps
    (Files, Text Editor, Settings, terminals). Find an app id with
    `swaymsg -t get_tree | grep -E '"app_id"|"class"'`.
@@ -123,6 +124,8 @@ the config.
 | Super (tap), Super+A, Alt+F2 | App launcher |
 | Ctrl+Alt+T, Super+Enter | Terminal |
 | Super+E | Files |
+| Super+Y | yazi terminal file manager (in foot, with image previews) |
+| Super+V | Clipboard history (pick an entry → it's copied again, then Ctrl+V) |
 | Alt+F4, Super+Shift+Q | Close window |
 | Alt+Tab / Alt+Shift+Tab | Next / previous window |
 | Super+Up, Alt+F10, Super+F | Fullscreen toggle |
@@ -133,13 +136,29 @@ the config.
 | Super+PageUp/PageDown, Ctrl+Alt+Left/Right | Previous / next workspace |
 | Super+H / Super+Shift+H | "Minimize" (scratchpad) / show again |
 | Super+R, Alt+F8 | Resize mode (arrows, Enter/Esc to leave) |
-| Super+B / Super+V | Split horizontal / vertical |
+| Super+B / Super+Shift+V | Split horizontal / vertical |
 | Super+S / Super+W / Super+T | Stacking / tabbed / toggle split layout |
 | Super+Shift+Space | Floating toggle |
 | Super+L | Lock screen |
 | Print / Shift+Print / Alt+Print | Screenshot area / screen / window |
 | Ctrl+Alt+Del, Super+Shift+E | Log out (with confirmation) |
 | Super+Shift+C | Reload sway config |
+
+## Terminal tools (bash)
+
+| Keys / command | What |
+|---|---|
+| Ctrl+R | fzf: fuzzy search through command history |
+| Ctrl+T | fzf: pick a file, its path is inserted at the cursor |
+| Alt+C | fzf: pick a folder and `cd` into it |
+| `y` | yazi; when you quit with `q` the shell stays in the folder you ended in |
+| `ls` / `top` | aliases for `lsd` / `btop` |
+| `cliphist wipe` | clear the clipboard history |
+
+yazi basics: arrows or `h j k l` to move, Enter opens, Space selects, `y`/`x`/`p`
+copy/cut/paste, `d` trash, `r` rename, `a` new file (end with `/` for a folder),
+`/` find in folder, `s`/`S` search by name/content, `Z` jump to a folder with fzf, `.` hidden files,
+`~` help, `q` quit.
 
 ## Applying changes
 
@@ -149,6 +168,11 @@ the config.
   `pkill -x waybar; swaymsg exec waybar`
 
 ## Changelog
+
+- **2026-11-17** – Clipboard history (cliphist, Super+V); vertical split moved to
+  Super+Shift+V. fzf key bindings in bash, yazi file manager (Super+Y / `y`).
+  `install.sh` now also installs these. Backups: `~/.config/sway/config.bak-before-clipboard`,
+  `~/.bashrc.bak-before-fzf`.
 
 - **2026-11-17** – Automatic screen lock removed (swaylock rejected the domain
   password). Idle only suspends after 1 h; Super+L / power menu still lock.

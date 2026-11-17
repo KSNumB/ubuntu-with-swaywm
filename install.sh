@@ -25,9 +25,16 @@ sudo apt-get install -y \
     grim slurp wl-clipboard jq libnotify-bin \
     brightnessctl playerctl \
     btop lsd lm-sensors \
+    cliphist fzf fd-find \
+    ffmpegthumbnailer poppler-utils ripgrep 7zip imagemagick \
     gnome-terminal nautilus gnome-text-editor gnome-control-center \
     yaru-theme-gtk yaru-theme-icon \
     wireplumber xdg-desktop-portal-wlr
+
+echo "== yazi (terminal file manager, snap)"
+sudo snap install yazi --classic
+mkdir -p "$HOME/.local/bin"
+ln -sf /usr/bin/fdfind "$HOME/.local/bin/fd"   # yazi and others look for "fd"
 
 echo "== Config files"
 cd "$repo/home"
