@@ -1,9 +1,9 @@
 # Setting up a clone of this PC
 
-Last updated: 2026-11-24
+Last updated: 2026-12-04
 
-The clone must **ask for the disk password at boot**. This PC unlocks its disk
-automatically with Clevis + TPM2. The clone must not do that.
+Every PC must **ask for the disk password at boot**. No automatic TPM unlock
+(Clevis + TPM2). This PC had that until 2026-12-04, it was removed.
 
 ## Recommended: fresh install + `install.sh`
 
@@ -31,16 +31,11 @@ automatically with Clevis + TPM2. The clone must not do that.
 
 ## If you clone the whole disk instead (dd / Clonezilla)
 
-The image includes the Clevis binding, the same LUKS key, the same machine ID
-and the same SSH host keys. Fix all of this on the clone before you use it:
+The image includes the same LUKS key, the same machine ID and the same SSH
+host keys. Fix all of this on the clone before you use it:
 
 ```sh
 dev=/dev/nvme0n1p3                                   # LUKS partition (lsblk)
-sudo clevis luks list -d $dev                        # shows e.g. "1: tpm2 ..."
-sudo clevis luks unbind -d $dev -s 1                 # remove TPM key slot + token
-sudo apt purge clevis clevis-luks clevis-tpm2 clevis-initramfs tpm2-tools
-sudo apt autoremove --purge
-sudo update-initramfs -u -k all                      # initramfs without clevis hook
 sudo cryptsetup luksChangeKey $dev                   # new passphrase for the clone
 
 # new identity
