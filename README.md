@@ -42,6 +42,7 @@ git add -A && git commit -m "..." && git push
 | `CHANGES.md` | Everything changed on this machine compared to stock Ubuntu 24.04 |
 | `sync.sh` | Copies the live files from this machine into the repo (run before committing) |
 | `install.sh` | Sets the desktop up on a fresh Ubuntu 24.04 (packages, files, wallpaper, settings) |
+| `CLONE.md` | How to set up a second PC like this one (with a disk password at boot, no TPM unlock) |
 
 ## Files
 

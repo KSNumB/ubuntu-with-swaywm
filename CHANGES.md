@@ -1,7 +1,7 @@
 # Changes compared to a stock Ubuntu 24.04 install
 
 Base: Ubuntu 24.04 LTS desktop (GNOME). Installed 2026-10-22.
-Last updated: 2026-11-17
+Last updated: 2026-11-24
 
 Sections 1–4 are the desktop setup; this repo has every file needed to redo
 them (see `install.sh`). Sections 5–7 are other system changes, listed for
@@ -80,9 +80,11 @@ completeness only.
 | SSH server | `openssh-server` enabled |
 | Language | German/Swiss spell checking (`hunspell-de-*`, `wswiss`, `wngerman`, `wogerman`); extra language packs (es, fr, it, pt, ru, zh) removed |
 | Restricted extras | `ubuntu-restricted-addons` |
+| Disk unlock via TPM | LUKS (`/dev/nvme0n1p3`) is unlocked automatically at boot by Clevis + TPM2 (PCR 7, key slot 1); packages `clevis`, `clevis-luks`, `clevis-tpm2`, `clevis-initramfs`, `tpm2-tools` (2026-11-16). **Not for clones**, see [CLONE.md](CLONE.md) |
 
 ## 7. Not in this repo (on purpose)
 
 - `~/.ssh`, `~/.gitconfig`, `~/.bash_history`, `~/.claude*`: personal or secret.
-- Domain join, disk encryption: machine-specific, must be set up again by hand.
+- Domain join, disk encryption: machine-specific, must be set up again by hand
+  (see [CLONE.md](CLONE.md)).
 - `*.bak-*` backup files.
